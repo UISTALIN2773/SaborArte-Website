@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="es" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sabor & Arte | Experiencia Gastronómica Peruana</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <div class="loader">
+                <div class="loader-circle"></div>
+                <div class="loader-circle"></div>
+                <div class="loader-circle"></div>
+            </div>
+            <h2 class="loading-title">Sabor & Arte</h2>
+            <p class="loading-subtitle">Preparando tu experiencia...</p>
+        </div>
+    </div>
+
+    <!-- Floating Navigation -->
+    <nav id="navbar">
+        <a href="#" class="brand">
+            <span class="brand-icon"><i class="fas fa-utensils"></i></span>
+            <span class="brand-text">Sabor & Arte</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#home"><span>Inicio</span></a></li>
+            <li><a href="#menu"><span>La Carta</span></a></li>
+            <li><a href="#gallery"><span>Galería</span></a></li>
+            <li><a href="#reservas"><span>Reservas</span></a></li>
+            <li><a href="#footer"><span>Ubicación</span></a></li>
+        </ul>
+        <div class="nav-controls">
+            <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema">
+                <i class="fas fa-sun sun-icon"></i>
+                <i class="fas fa-moon moon-icon"></i>
+                <div class="toggle-ball"></div>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero with Video Background -->
+    <section class="hero" id="home">
+        <div class="hero-bg">
+            <video autoplay muted loop playsinline class="hero-video">
+                <source src="https://assets.mixkit.co/videos/preview/mixkit-chef-preparing-a-dish-with-fish-and-vegetables-42475-large.mp4" type="video/mp4">
+            </video>
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="hero-particles" id="heroParticles"></div>
+        <div class="hero-content">
+            <div class="hero-tagline">
+                <span class="tagline-dot"></span>
+                <span>Alta Cocina Peruana</span>
+                <span class="tagline-dot"></span>
+            </div>
+            <h1 class="hero-title">
+                <span class="title-line">Sabor</span>
+                <span class="title-line">& Arte</span>
+            </h1>
+            <p class="hero-subtitle">El Corazón del Perú en Cada Plato</p>
+            <div class="hero-buttons">
+                <a href="#menu" class="cta-btn primary">
+                    <i class="fas fa-book-open"></i>
+                    <span>Ver la Carta</span>
+                </a>
+                <a href="#reservas" class="cta-btn secondary">
+                    <i class="fas fa-calendar-check"></i>
+                    <span>Reservar Ahora</span>
+                </a>
+            </div>
+            <div class="scroll-indicator">
+                <div class="scroll-line"></div>
+                <span>Desplázate</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Info Strip -->
+    <div class="info-strip">
+        <div class="info-item">
+            <i class="far fa-clock"></i>
+            <div>
+                <strong>Mar - Dom</strong>
+                <span>12:30 PM – 11:00 PM</span>
+            </div>
+        </div>
+        <div class="info-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <div>
+                <strong>Miraflores, Lima</strong>
+                <span>Av. Larco 1234</span>
+            </div>
+        </div>
+        <div class="info-item">
+            <i class="fas fa-phone"></i>
+            <div>
+                <strong>+51 1 234 5678</strong>
+                <span>Reservas y Consultas</span>
+            </div>
+        </div>
+        <div class="info-item">
+            <i class="fab fa-tripadvisor"></i>
+            <div>
+                <strong>Certificado de Excelencia</strong>
+                <span>TripAdvisor 2026</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Menu Section -->
+    <section class="menu-section" id="menu">
+        <div class="section-header">
+            <span class="section-eyebrow">Nuestra Propuesta</span>
+            <h2 class="section-title">La Carta</h2>
+            <div class="section-divider">
+                <div class="divider-line"></div>
+                <i class="fas fa-leaf"></i>
+                <div class="divider-line"></div>
+            </div>
+            <p class="section-desc">Una selección de los mejores ingredientes de nuestra tierra peruana</p>
+        </div>
+
+        <div class="filter-tabs">
+            <button class="tab-btn active" onclick="filterMenu('todos')">
+                <i class="fas fa-th"></i>
+                <span>Todos</span>
+            </button>
+            <button class="tab-btn" onclick="filterMenu('entradas')">
+                <i class="fas fa-seedling"></i>
+                <span>Entradas</span>
+            </button>
+            <button class="tab-btn" onclick="filterMenu('fondos')">
+                <i class="fas fa-utensils"></i>
+                <span>Platos de Fondo</span>
+            </button>
+            <button class="tab-btn" onclick="filterMenu('postres')">
+                <i class="fas fa-ice-cream"></i>
+                <span>Postres</span>
+            </button>
+            <button class="tab-btn" onclick="filterMenu('bebidas')">
+                <i class="fas fa-wine-glass-alt"></i>
+                <span>Bebidas</span>
+            </button>
+        </div>
+
+        <div class="menu-grid" id="menuGrid">
+            <div class="menu-item" data-category="entradas">
+                <div class="item-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1535850456674-9f553b404494?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Ceviche" class="item-img">
+                </div>
+                <div class="item-info">
+                    <div class="item-header">
+                        <h3>Ceviche de la Casa</h3>
+                        <span class="price">S/ 45</span>
+                    </div>
+                    <p class="item-desc">Pesca del día marinada en limón de Chulucanas, ají limo y cilantro.</p>
+                    <div class="item-tags">
+                        <span class="tag"><i class="fas fa-star"></i> Recomendado</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-item" data-category="entradas">
+                <div class="item-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1544025162-d76694265947?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Causa" class="item-img">
+                </div>
+                <div class="item-info">
+                    <div class="item-header">
+                        <h3>Causa de Pulpo</h3>
+                        <span class="price">S/ 38</span>
+                    </div>
+                    <p class="item-desc">Masa de papa amarilla al olivo con pulpo grillado y palta.</p>
+                </div>
+            </div>
+
+            <div class="menu-item" data-category="fondos">
+                <div class="item-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Lomo Saltado" class="item-img">
+                </div>
+                <div class="item-info">
+                    <div class="item-header">
+                        <h3>Lomo Saltado Premium</h3>
+                        <span class="price">S/ 55</span>
+                    </div>
+                    <p class="item-desc">Dados de lomo fino salteados al wok con cebolla, tomate y papas nativas.</p>
+                    <div class="item-tags">
+                        <span class="tag"><i class="fas fa-fire"></i> Popular</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-item" data-category="fondos">
+                <div class="item-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Ají de Gallina" class="item-img">
+                </div>
+                <div class="item-info">
+                    <div class="item-header">
+                        <h3>Ají de Gallina</h3>
+                        <span class="price">S/ 42</span>
+                    </div>
+                    <p class="item-desc">Crema de ají amarillo con gallina deshilachada, nueces y parmesano.</p>
+                </div>
+            </div>
+
+            <div class="menu-item" data-category="postres">
+                <div class="item-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Suspiro" class="item-img">
+                </div>
+                <div class="item-info">
+                    <div class="item-header">
+                        <h3>Suspiro a la Limeña</h3>
+                        <span class="price">S/ 25</span>
+                    </div>
+                    <p class="item-desc">Manjar blanco de yemas coronado con merengue al oporto.</p>
+                </div>
+            </div>
+
+            <div class="menu-item" data-category="bebidas">
+                <div class="item-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Pisco Sour" class="item-img">
+                </div>
+                <div class="item-info">
+                    <div class="item-header">
+                        <h3>Pisco Sour Catedral</h3>
+                        <span class="price">S/ 35</span>
+                    </div>
+                    <p class="item-desc">Pisco quebranta, limón, jarabe de goma y amargo de angostura.</p>
+                    <div class="item-tags">
+                        <span class="tag"><i class="fas fa-cocktail"></i> Especial</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section with Video -->
+    <section class="gallery-section" id="gallery">
+        <div class="section-header inverted">
+            <span class="section-eyebrow">Nuestra Galería</span>
+            <h2 class="section-title">Una Experiencia Visual</h2>
+            <div class="section-divider">
+                <div class="divider-line"></div>
+                <i class="fas fa-camera"></i>
+                <div class="divider-line"></div>
+            </div>
+        </div>
+
+        <div class="gallery-grid">
+            <div class="gallery-item large">
+                <video autoplay muted loop playsinline class="gallery-video">
+                    <source src="https://assets.mixkit.co/videos/preview/mixkit-woman-preparing-dinner-in-the-kitchen-4012-large.mp4" type="video/mp4">
+                </video>
+                <div class="gallery-overlay">
+                    <h3>La Cocina</h3>
+                    <p>Artesanía en cada preparación</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1535850456674-9f553b404494?auto=format&fit=crop&w=600&q=80" alt="Ceviche">
+                <div class="gallery-overlay">
+                    <h3>Ceviche</h3>
+                    <p>Frescura del mar</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80" alt="Lomo Saltado">
+                <div class="gallery-overlay">
+                    <h3>Lomo Saltado</h3>
+                    <p>Tradición peruana</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=600&q=80" alt="Postre">
+                <div class="gallery-overlay">
+                    <h3>Suspiro</h3>
+                    <p>Dulce limeño</p>
+                </div>
+            </div>
+            <div class="gallery-item large">
+                <video autoplay muted loop playsinline class="gallery-video">
+                    <source src="https://assets.mixkit.co/videos/preview/mixkit-couple-toasting-with-red-wine-at-the-restaurant-4565-large.mp4" type="video/mp4">
+                </video>
+                <div class="gallery-overlay">
+                    <h3>El Ambiente</h3>
+                    <p>Momentos inolvidables</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservations Section -->
+    <section class="reservations" id="reservas">
+        <div class="res-bg">
+            <video autoplay muted loop playsinline class="res-video">
+                <source src="https://assets.mixkit.co/videos/preview/mixkit-elegant-table-set-for-a-wedding-reception-4346-large.mp4" type="video/mp4">
+            </video>
+        </div>
+        <div class="res-overlay"></div>
+        
+        <div class="res-container">
+            <div class="res-content">
+                <div class="res-text">
+                    <span class="section-eyebrow">Reservas</span>
+                    <h2 class="section-title">Reserve su Mesa</h2>
+                    <div class="section-divider">
+                        <div class="divider-line"></div>
+                        <i class="fas fa-wine-glass-alt"></i>
+                        <div class="divider-line"></div>
+                    </div>
+                    <p class="res-desc">Asegure su lugar en nuestra mesa y prepárese para una velada gastronómica inolvidable. Para grupos de más de 8 personas, contáctenos directamente.</p>
+                    
+                    <div class="res-features">
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <strong>Ambiente Elegante</strong>
+                                <span>Diseño exclusivo y acogedor</span>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <strong>Chef Ejecutivo</strong>
+                                <span>Experiencia internacional</span>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <strong>Ingredientes Frescos</strong>
+                                <span>Provenientes de la costa y sierra</span>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <strong>Carta de Vinos</strong>
+                                <span>Selección premium internacional</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <strong>Teléfono</strong>
+                                <span>+51 1 234 5678</span>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="far fa-clock"></i>
+                            <div>
+                                <strong>Horario</strong>
+                                <span>Mar - Dom: 12:30 PM - 11:00 PM</span>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <strong>Ubicación</strong>
+                                <span>Av. Larco 1234, Miraflores</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <form class="res-form" id="resForm">
+                    <div class="form-header">
+                        <i class="fas fa-calendar-alt"></i>
+                        <h3>Complete el Formulario</h3>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label><i class="fas fa-user"></i> Nombre</label>
+                            <input type="text" placeholder="Su nombre completo" required>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-envelope"></i> Email</label>
+                            <input type="email" placeholder="correo@ejemplo.com" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label><i class="fas fa-calendar"></i> Fecha</label>
+                            <input type="date" required>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-clock"></i> Hora</label>
+                            <select required>
+                                <option value="">Seleccione hora</option>
+                                <option>12:30 PM</option>
+                                <option>1:30 PM</option>
+                                <option>2:30 PM</option>
+                                <option>7:30 PM</option>
+                                <option>8:30 PM</option>
+                                <option>9:30 PM</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label><i class="fas fa-users"></i> Personas</label>
+                            <select required>
+                                <option value="1">1 Persona</option>
+                                <option value="2">2 Personas</option>
+                                <option value="3">3 Personas</option>
+                                <option value="4">4 Personas</option>
+                                <option value="5">5 Personas</option>
+                                <option value="6">6 Personas</option>
+                                <option value="7">7 Personas</option>
+                                <option value="8">8 Personas</option>
+                                <option value="more">Más de 8</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-utensils"></i> Ocasión</label>
+                            <select>
+                                <option value="">Seleccione (opcional)</option>
+                                <option>Cena Romántica</option>
+                                <option>Cumpleaños</option>
+                                <option>Aniversario</option>
+                                <option>Cena de Negocios</option>
+                                <option>Otra</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group full-width">
+                        <label><i class="fas fa-comment"></i> Comentarios (opcional)</label>
+                        <textarea placeholder="Solicitudes especiales, alergias, preferencias..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="res-btn">
+                        <span class="btn-text"><i class="fas fa-paper-plane"></i> Confirmar Reserva</span>
+                        <span class="btn-loader"><i class="fas fa-spinner fa-spin"></i> Procesando...</span>
+                    </button>
+                    
+                    <div id="resFeedback" class="res-feedback">
+                        <i class="fas fa-check-circle"></i>
+                        <span>¡Reserva enviada! Le enviaremos un correo de confirmación en breve.</span>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <span class="brand-icon"><i class="fas fa-utensils"></i></span>
+                <span class="brand footer-logo">Sabor & Arte</span>
+            </div>
+            <p class="footer-tagline">Alta Cocina Peruana · Miraflores, Lima</p>
+            
+            <div class="social-links">
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                <a href="#" aria-label="TripAdvisor"><i class="fab fa-tripadvisor"></i></a>
+                <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            </div>
+            
+            <div class="footer-bottom">
+                <p class="copyright">&copy; 2026 Sabor & Arte. Todos los derechos reservados.</p>
+                <div class="footer-links">
+                    <a href="#">Términos y Condiciones</a>
+                    <a href="#">Política de Privacidad</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- GSAP & ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="animations.js"></script>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 100) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Menu Filtering
+        function filterMenu(category) {
+            const items = document.querySelectorAll('.menu-item');
+            const btns = document.querySelectorAll('.tab-btn');
+            
+            btns.forEach(btn => {
+                btn.classList.remove('active');
+                if(btn.querySelector('span').textContent.toLowerCase() === category || 
+                   (category === 'todos' && btn.querySelector('span').textContent.toLowerCase() === 'todos')) {
+                    btn.classList.add('active');
+                }
+            });
+
+            items.forEach((item, index) => {
+                if (category === 'todos' || item.getAttribute('data-category') === category) {
+                    item.style.display = 'flex';
+                    gsap.fromTo(item, 
+                        { opacity: 0, y: 30 }, 
+                        { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out', delay: index * 0.05 }
+                    );
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // Form Handling
+        const resForm = document.getElementById('resForm');
+        const resFeedback = document.getElementById('resFeedback');
+
+        resForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = resForm.querySelector('.res-btn');
+            btn.classList.add('loading');
+
+            setTimeout(() => {
+                resForm.reset();
+                btn.classList.remove('loading');
+                resFeedback.classList.add('show');
+                
+                setTimeout(() => {
+                    resFeedback.classList.remove('show');
+                }, 5000);
+            }, 2000);
+        });
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const html = document.documentElement;
+
+        // Check saved theme
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme) {
+            html.classList.remove('light', 'dark');
+            html.classList.add(savedTheme);
+            if (savedTheme === 'dark') {
+                themeToggle.classList.add('dark-mode');
+            }
+        }
+
+        themeToggle.addEventListener('click', () => {
+            const isDark = html.classList.toggle('dark');
+            html.classList.toggle('light', !isDark);
+            
+            if (isDark) {
+                themeToggle.classList.add('dark-mode');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                themeToggle.classList.remove('dark-mode');
+                localStorage.setItem('theme', 'light');
+            }
+
+            // Animate theme change
+            gsap.to('body', { 
+                duration: 0.3, 
+                ease: 'power2.out'
+            });
+        });
+    </script>
+</body>
+</html>
