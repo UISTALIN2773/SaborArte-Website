@@ -325,6 +325,7 @@ nav.scrolled {
     text-align: center;
     color: white;
     overflow: hidden;
+    padding: 0 5%;
 }
 
 .hero-bg {
@@ -572,6 +573,7 @@ nav.scrolled {
 
 .section-title {
     font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 700;
     color: var(--text);
     margin-bottom: 1rem;
 }
@@ -1334,4 +1336,37 @@ footer {
 .reveal.active {
     opacity: 1;
     transform: translateY(0);
+}
+
+/* Back to Top Button */
+.back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background: var(--gold);
+    color: var(--dark-bg);
+    border: none;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    cursor: pointer;
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.back-to-top:hover {
+    background: var(--gold-light);
+    transform: translateY(-5px);
 }
